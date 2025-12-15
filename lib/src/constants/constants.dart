@@ -1,0 +1,13 @@
+const double chartAspectRatio = 1.6;
+const double gridInterval = 500;
+const double gridLineOpacity = 0.2;
+const double gridStrokeWidth = 1;
+const double bottomTitlePadding = 6;
+const double yPadding = 200;
+const double chartBarWidth = 4;
+const double cornerRadiusLarge = 16;
+const double paddingHorizontal = 16;
+const double paddingVertical = 16;
+const double summaryAccentOpacity = 0.1;
+const double summaryIconSize = 18;
+const double summaryWrapSpacing = 10;

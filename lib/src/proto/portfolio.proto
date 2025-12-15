@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package portfolio;
+
+enum AssetType {
+  ASSET_TYPE_UNSPECIFIED = 0;
+  ASSET_TYPE_STOCK = 1;
+  ASSET_TYPE_ETF = 2;
+  ASSET_TYPE_CRYPTO = 3;
+}
+
+message Asset {
+  string id = 1;
+  string name = 2;
+  string symbol = 3;
+  double price = 4;
+  double changePercent = 5;
+  AssetType type = 6;
+}
+
+message PerformancePoint {
+  int64 timestamp = 1;
+  double value = 2;
+}
+
+message PortfolioSnapshot {
+  repeated Asset assets = 1;
+  repeated PerformancePoint performance = 2;
+  double totalValue = 3;
+  double dayChangePercent = 4;
+}
+
+message PortfolioRequest {}
+
+message PortfolioResponse {
+  PortfolioSnapshot snapshot = 1;
+}
+
+service PortfolioService {
+  rpc GetPortfolio(PortfolioRequest) returns (PortfolioResponse);
+}
